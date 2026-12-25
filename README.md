@@ -1,6 +1,13 @@
 # 我的 Shadowrocket 规则
 
-这个私有仓库只保存项目。没有启用定时构建或订阅发布。templates/publish.yml.disabled 仅作备份，GitHub Actions 不会执行它。
+## 用 iPhone 生成和导入
+
+1. 用 Safari 登录 GitHub，打开[生成 Shadowrocket 配置](https://github.com/Jackie9927/shadowrocket-rules/actions/workflows/build.yml)，点 **Run workflow**，保留 main，再点 **Run workflow** 确认。
+2. 打开本次运行，等到出现绿色对勾，在页面下方的 **Artifacts** 里点 **Shadowrocket** 下载。下载包保留 7 天，过期可重新生成。
+3. 在「文件」的下载目录里点 ZIP 解压。备份 Shadowrocket 当前配置，再长按解压出的 `shadowrocket.conf`，选择「分享」→ Shadowrocket。
+4. 在 Shadowrocket 的「配置」中选中新文件，首页全局路由选择「配置」。节点单独管理。可用「测试规则」检查 qr.yizhongyun.com 是否命中 DIRECT。
+
+仓库私有，没有订阅地址。修改规则后需要重新运行、下载和导入。工作流文件本身更新时也会运行一次。没有定时任务，发布模板保持停用。
 
 ## 在 GitHub 维护规则
 
@@ -8,14 +15,6 @@
 
 - `[Skip]` 每行一个域名，构建时与上游 skip-proxy 合并。用于解决微信扫码等 HTTP 兼容问题，直连策略另写在 [Rule]。
 - `[Rule]` 每行一条，个人规则排在上游规则之前。先写具体例外，再写大范围匹配。保留上游广告过滤和代理规则，未命中时默认直连。不要添加 FINAL。
-- 需要更新手机时，点击 Code → Download ZIP，在 Mac 上解压后按下方步骤操作。
-
-## 在 Mac 上使用
-
-1. 打开解压后的目录，确认 personal.ini 已包含最新改动。
-2. 双击「更新配置.command」。它会下载上游、合并规则、打开 Finder 并选中 public/shadowrocket.conf。不会发布文件，也不会改变本机代理。
-3. 用隔空投送将生成的 shadowrocket.conf 传到 iPhone。在 Shadowrocket 中备份原配置，导入新文件并勾选，首页全局路由选择「配置」。可在配置 → 测试规则中输入 qr.yizhongyun.com，预期策略为 DIRECT，再用微信实测。
-4. 这是本地文件方式。每次更新后需要重新导入手机。若 macOS 不允许打开命令文件，在本项目目录运行 /usr/bin/python3 -B build.py 即可。离线测试运行 /usr/bin/python3 -B -m unittest -v。
 
 ## 构建说明
 

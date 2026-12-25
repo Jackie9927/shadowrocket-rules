@@ -1,0 +1,24 @@
+name: 生成 Shadowrocket 配置
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/build.yml']
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -B -m unittest -v
+      - run: python3 -B build.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Shadowrocket
+          path: public/shadowrocket.conf
+          if-no-files-found: error
+          retention-days: 7

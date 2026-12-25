@@ -1,17 +1,20 @@
-# 我的 Shadowrocket 规则
+# Shadowrocket 黑名单与广告过滤配置
 
-## 用 iPhone 生成和导入
+## iPhone 导入
 
-1. 用 Safari 登录 GitHub，打开[生成 Shadowrocket 配置](https://github.com/Jackie9927/shadowrocket-rules/actions/workflows/build.yml)，点 **Run workflow**，保留 main，再点 **Run workflow** 确认。
-2. 打开本次运行，等到出现绿色对勾，在页面下方的 **Artifacts** 里点 **Shadowrocket** 下载。下载包保留 7 天，过期可重新生成。
-3. 在「文件」的下载目录里点 ZIP 解压。备份 Shadowrocket 当前配置，再长按解压出的 `shadowrocket.conf`，选择「分享」→ Shadowrocket。
-4. 在 Shadowrocket 的「配置」中选中新文件，首页全局路由选择「配置」。节点单独管理。可用「测试规则」检查 qr.yizhongyun.com 是否命中 DIRECT。
+复制下方配置地址，备份原配置，在 Shadowrocket 的「配置」页点「＋」，粘贴链接并下载。选中新文件，点击「使用配置」，首页全局路由选「配置」。节点需单独添加。
 
-仓库私有，没有订阅地址。修改规则后需要重新运行、下载和导入。工作流文件本身更新时也会运行一次。没有定时任务，发布模板保持停用。
+```text
+https://jackie9927.github.io/shadowrocket-rules/shadowrocket.conf
+```
+
+[查看配置文件](https://jackie9927.github.io/shadowrocket-rules/shadowrocket.conf) · [查看构建结果](https://github.com/Jackie9927/shadowrocket-rules/actions/workflows/build.yml)
+
+GitHub Actions 在 main 收到提交时重新构建，另计划于每天北京时间 09:17 拉取上游。调度可能延迟。测试和检查通过后才部署到 Pages。发布成功后，在手机上对该远程配置执行「更新配置」即可获取新版，更新会覆盖手机上的本地修改。
 
 ## 在 GitHub 维护规则
 
-打开 [personal.ini](personal.ini)，点击铅笔编辑，保存到 main。修改后手机不会自动同步。
+打开 [personal.ini](personal.ini)，点击铅笔编辑，保存到 main。仓库和配置均公开，请勿提交节点、令牌、密码或其他私密信息。
 
 - `[Skip]` 每行一个域名，构建时与上游 skip-proxy 合并。用于解决微信扫码等 HTTP 兼容问题，直连策略另写在 [Rule]。
 - `[Rule]` 每行一条，个人规则排在上游规则之前。先写具体例外，再写大范围匹配。保留上游广告过滤和代理规则，未命中时默认直连。不要添加 FINAL。

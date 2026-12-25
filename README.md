@@ -1,4 +1,8 @@
-# Shadowrocket 黑名单与广告过滤配置
+# Shadowrocket 个人自用配置
+
+这份配置是我为日常使用整理的，基于 Moshel 和 Johnshall 的 [Shadowrocket-ADBlock-Rules-Forever](https://github.com/Johnshall/Shadowrocket-ADBlock-Rules-Forever) 项目，选用其中的[黑名单过滤 + 广告版](https://johnshall.github.io/Shadowrocket-ADBlock-Rules-Forever/sr_top500_banlist_ad.conf)。感谢原作者和维护者。
+
+我在 [personal.ini](personal.ini) 里补充了微信扫码、支付宝、国内银行和滴滴相关域名的跳过代理与直连规则。每次构建时，脚本会把这些设置与上游规则合并，个人规则优先匹配，未命中时默认直连。
 
 ## iPhone 导入
 
@@ -25,6 +29,6 @@ GitHub Actions 在 main 收到提交时重新构建，另计划于每天北京�
 - general.ini 与 footer.ini 固定了基础配置，避免上游自动修改 DNS、重写或 MITM。保留 general.ini 的 {{skip}} 占位符。后者保留原来的 Google 中国域名重写和 MITM 主机声明。无需为微信扫码开启 HTTPS 解密。不需要这两段时可将 footer.ini 清空。
 - 本地运行 python3 -B build.py 生成 public/shadowrocket.conf，或用 python3 -B build.py /path/to/upstream.conf 从本地快照构建。要回退个人改动，可恢复上一次的 personal.ini 再提交。上游出错时可临时切回手机上已备份的配置。
 
-## 来源与许可
+## 许可
 
-基于 Moshel 和 Johnshall 的 [Shadowrocket-ADBlock-Rules-Forever](https://github.com/Johnshall/Shadowrocket-ADBlock-Rules-Forever) 黑名单加广告版，加入个人域名兼容项、优先规则和构建脚本。配置按 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 共享，保留来源、修改说明与许可。
+配置按 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 共享，保留来源、修改说明与许可。
